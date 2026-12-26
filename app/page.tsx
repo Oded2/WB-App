@@ -1,6 +1,5 @@
 "use client";
 
-import Button from "@/components/Button";
 import { addParams, REGISTRATION_REGEX } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
