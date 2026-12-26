@@ -36,9 +36,13 @@ export default function AircraftComponent({ aircraft }: Props) {
       <div className="mx-auto flex flex-col">
         <div className="flex justify-between gap-2">
           <h4 className="text-xl italic">{aircraft.type}</h4>
-          {aircraft.verified && (
+          {aircraft.verified ? (
             <span className="mt-auto text-xs text-emerald-400 italic">
               Verified
+            </span>
+          ) : (
+            <span className="mt-auto text-xs text-amber-500 italic">
+              Unverified
             </span>
           )}
         </div>
