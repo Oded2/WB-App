@@ -25,14 +25,16 @@ export default function Home() {
 
   return (
     <div className="mx-auto flex flex-col gap-4 *:transition-all">
-      <div className="mx-auto max-w-screen sm:max-w-md">
+      <div className="mx-auto w-md max-w-screen sm:max-w-sm">
         {/* eslint-disable @next/next/no-img-element */}
         <img
-          src="/images/logo.svg"
-          alt="Top-down view of a small propeller airplane inside a light blue crosshair"
+          src="/images/aircraft.svg"
+          alt="Weight and balance logo: a rose-colored aircraft seen from above, with a center of gravity symbol at its center"
         />
       </div>
-      <h2 className="text-center text-5xl">Hello, Pilot.</h2>
+      <h2 className="text-center text-5xl">
+        Hello, <span className="text-rose-500">Pilot.</span>
+      </h2>
       <div className="flex flex-wrap overflow-hidden rounded-lg ring-rose-300 has-[button:active]:scale-98 has-[input:focus]:ring-4 sm:flex-nowrap">
         <input
           type="text"

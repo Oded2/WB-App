@@ -2,8 +2,6 @@
 
 import { Aircraft } from "@/lib/types";
 import { WeightBalanceGraph } from "./WeightBalanceChart";
-import Link from "next/link";
-import Button from "./Button";
 import { useState } from "react";
 import { isValidNumber } from "@/lib/utils";
 import Image from "next/image";
@@ -30,9 +28,6 @@ export default function AircraftComponent({ aircraft }: Props) {
   const cg = totalWeight > 0 ? totalMoment / totalWeight : 0;
   return (
     <>
-      <Link href="/" className="absolute max-w-24">
-        <Button>Home</Button>
-      </Link>
       <div className="mx-auto flex flex-col">
         <div className="flex justify-between gap-2">
           <h4 className="text-xl italic">{aircraft.type}</h4>

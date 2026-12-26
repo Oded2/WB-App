@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Poppins } from "next/font/google";
+import Navbar from "@/components/Navbar";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={poppins.variable}>
       <body>
+        <Navbar />
         <div className="flex min-h-screen flex-col bg-slate-100 px-2 py-5 text-slate-950 sm:px-5 lg:px-20">
           {children}
         </div>
