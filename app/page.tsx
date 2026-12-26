@@ -1,5 +1,6 @@
 "use client";
 
+import Notice from "@/components/Notice";
 import { addParams, REGISTRATION_REGEX } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -56,6 +57,7 @@ export default function Home() {
           Go
         </button>
       </div>
+      <Notice />
     </div>
   );
 }
