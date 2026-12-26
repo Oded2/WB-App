@@ -96,7 +96,7 @@ export default function AircraftComponent({ aircraft }: Props) {
                         );
                       else if (value.length == 0) updateWeight(index, 0);
                     }}
-                    className="rounded-lg bg-slate-300 p-2 ring-blue-300 transition-all outline-none focus:ring-2"
+                    className="rounded-lg bg-slate-300 p-2 ring-rose-300 transition-all outline-none focus:ring-2"
                   />
                   {itemName.toLowerCase().includes("fuel") &&
                     weights[index] > aircraft.maxFuel && (
