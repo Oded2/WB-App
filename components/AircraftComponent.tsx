@@ -68,7 +68,7 @@ export default function AircraftComponent({ aircraft }: Props) {
           </span>
         </div>
       )}
-      <div className="mt-4 flex flex-wrap justify-center gap-8">
+      <div className="mt-4 flex flex-col items-center gap-8 md:flex-row md:items-stretch md:justify-center">
         <div className="flex flex-col gap-4">
           <h2 className="text-center text-lg font-medium">Aircraft Details</h2>
           <div className="flex h-full flex-col gap-4 rounded-lg bg-slate-200 px-3 py-5">
