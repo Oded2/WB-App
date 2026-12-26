@@ -58,6 +58,7 @@ export default function AircraftComponent({ aircraft }: Props) {
           <Image
             src={aircraft.image.url}
             alt={`${aircraft.type} ${aircraft.registration}`}
+            sizes={"1000px"}
             fill
             style={{ objectFit: "cover" }}
             loading="eager"
@@ -67,18 +68,20 @@ export default function AircraftComponent({ aircraft }: Props) {
           </span>
         </div>
       )}
-      <div className="mt-4 flex flex-wrap justify-center gap-8">
+      <div className="mt-4 flex justify-center gap-8">
         <div className="flex flex-col gap-4">
           <h2 className="text-center text-lg font-medium">Aircraft Details</h2>
-          <div className="flex max-h-140 gap-3 rounded-lg bg-slate-200 py-5 ps-3 pe-5">
-            <div className="flex flex-col gap-2 overflow-auto">
+          <div className="flex h-full flex-col gap-4 rounded-lg bg-slate-200 px-3 py-5">
+            <div className="grid gap-3 xl:grid-cols-3">
               {armsSorted.map(([itemName], index) => (
-                <div key={index} className="m-2 flex flex-col gap-2">
-                  <label htmlFor={index.toString()}>
-                    {itemName.toLowerCase().includes("fuel")
-                      ? `${itemName} (gallons)`
-                      : itemName}
-                  </label>
+                <div key={index} className="flex flex-col gap-2 text-nowrap">
+                  <div className="overflow-auto">
+                    <label htmlFor={index.toString()}>
+                      {itemName.toLowerCase().includes("fuel")
+                        ? `${itemName} (gallons)`
+                        : itemName}
+                    </label>
+                  </div>
                   <input
                     type="number"
                     id={index.toString()}
@@ -98,6 +101,10 @@ export default function AircraftComponent({ aircraft }: Props) {
                     }}
                     className="rounded-lg bg-slate-300 p-2 ring-rose-300 transition-all outline-none focus:ring-2"
                   />
+                  <div className="flex flex-col gap-0.5 *:text-xs *:text-slate-500">
+                    <span>{`Arm: ${armsSorted[index][1].toLocaleString()} in`}</span>
+                    <span>{`Moment: ${(weights[index] * armsSorted[index][1]).toLocaleString()} lb·in`}</span>
+                  </div>
                   {itemName.toLowerCase().includes("fuel") &&
                     weights[index] > aircraft.maxFuel && (
                       <span className="text-xs text-red-400">
@@ -107,24 +114,10 @@ export default function AircraftComponent({ aircraft }: Props) {
                 </div>
               ))}
             </div>
-            <div className="flex flex-col gap-4 overflow-auto text-nowrap">
-              <div className="flex flex-col rounded bg-slate-300 px-5 py-3 transition-shadow hover:shadow">
-                <span className="text-sm text-slate-800">Empty Weight</span>
-                <span className="text-xs text-slate-600">{`Weight: ${aircraft.emptyWeight.toLocaleString()}lbs`}</span>
-                <span className="text-xs text-slate-600">{`Arm: ${aircraft.emptyArm.toLocaleString()}in`}</span>
-                <span className="text-xs text-slate-600">{`Moment: ${(aircraft.emptyWeight * aircraft.emptyArm).toLocaleString()}`}</span>
-              </div>
-              {armsSorted.map(([armName], index) => (
-                <div
-                  key={index}
-                  className="flex flex-col rounded bg-slate-300 px-5 py-3 transition-shadow hover:shadow"
-                >
-                  <span className="text-sm text-slate-800">{armName}</span>
-                  <span className="text-xs text-slate-600">{`Weight: ${weights[index].toLocaleString()}lbs`}</span>
-                  <span className="text-xs text-slate-600">{`Arm: ${armsSorted[index][1].toLocaleString()}in`}</span>
-                  <span className="text-xs text-slate-600">{`Moment: ${(weights[index] * armsSorted[index][1]).toLocaleString()}`}</span>
-                </div>
-              ))}
+            <div className="mt-auto flex justify-between *:text-xs *:text-slate-500">
+              <span>{`Empty weight: ${aircraft.emptyWeight.toLocaleString()} lbs`}</span>
+              <span>{`Empty moment: ${(aircraft.emptyWeight * aircraft.emptyArm).toLocaleString()} lb·in`}</span>
+              <span>{`MTOW: ${aircraft.chart.envelope[aircraft.chart.envelope.length - 2].weight.toLocaleString()} lbs`}</span>
             </div>
           </div>
         </div>
@@ -139,11 +132,10 @@ export default function AircraftComponent({ aircraft }: Props) {
               chart={aircraft.chart}
               cg={cg}
               weight={totalWeight}
-            />
-            <span className="ms-auto text-xs text-slate-500">{`MTOW: ${aircraft.chart.envelope[aircraft.chart.envelope.length - 2].weight.toLocaleString()}lbs`}</span>
+            />{" "}
           </div>
         ) : (
-          <span>Maximum takeoff weight is way too high</span>
+          <span>Maximum takeoff weight is too high</span>
         )}
       </div>
     </>
