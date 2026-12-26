@@ -6,6 +6,7 @@ import Link from "next/link";
 import Button from "./Button";
 import { useState } from "react";
 import { isValidNumber } from "@/lib/utils";
+import Image from "next/image";
 
 type Props = {
   aircraft: Aircraft;
@@ -45,6 +46,23 @@ export default function AircraftComponent({ aircraft }: Props) {
           {aircraft.registration.toUpperCase()}
         </h1>
       </div>
+      {aircraft.image && (
+        <div
+          className="relative mx-auto w-150 max-w-screen overflow-hidden rounded-xl"
+          style={{ aspectRatio: "16/9" }}
+        >
+          <Image
+            src={aircraft.image.url}
+            alt={`${aircraft.type} ${aircraft.registration}`}
+            fill
+            style={{ objectFit: "cover" }}
+            loading="eager"
+          />
+          <span className="absolute inset-e-2 bottom-2 text-slate-50">
+            &copy; {aircraft.image.credit}
+          </span>
+        </div>
+      )}
       <div className="mt-4 flex flex-wrap justify-center gap-8">
         <div className="flex flex-col gap-4">
           <h2 className="text-center text-lg font-medium">Aircraft Details</h2>

@@ -19,6 +19,6 @@ export type Aircraft = {
   maxFuel: number;
   arms: Arms;
   chart: WeightBalanceChart;
-  imageUrl: string | null;
+  image: { url: string; credit: string } | null;
   verified: boolean;
 };
