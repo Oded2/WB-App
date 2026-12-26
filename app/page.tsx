@@ -45,7 +45,7 @@ export default function Home() {
         }}
         value={reg}
         placeholder="Enter aircraft registration"
-        className="w-full min-w-md rounded-2xl bg-slate-200 px-1 py-3 text-center text-3xl text-slate-700 shadow ring-slate-300 duration-75 outline-none focus:ring-4"
+        className="w-full min-w-md rounded-lg bg-slate-200 px-3 py-5 text-center text-3xl text-slate-700 shadow ring-rose-300 duration-75 outline-none focus:ring-4"
       />
       <div className="mx-auto flex min-w-80">
         <Button onClick={confirm} disabled={reg.length == 0 || inProgress}>
