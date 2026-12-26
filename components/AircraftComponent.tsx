@@ -115,9 +115,9 @@ export default function AircraftComponent({ aircraft }: Props) {
               ))}
             </div>
             <div className="mt-auto flex justify-between *:text-xs *:text-slate-500">
-              <span>{`Empty weight: ${aircraft.emptyWeight.toLocaleString()} lbs`}</span>
-              <span>{`Empty moment: ${(aircraft.emptyWeight * aircraft.emptyArm).toLocaleString()} lb·in`}</span>
-              <span>{`MTOW: ${aircraft.chart.envelope[aircraft.chart.envelope.length - 2].weight.toLocaleString()} lbs`}</span>
+              <span>{`Empty weight: ${aircraft.emptyWeight.toLocaleString("en-US", { maximumFractionDigits: 1 })} lbs`}</span>
+              <span>{`Empty moment: ${(aircraft.emptyWeight * aircraft.emptyArm).toLocaleString("en-US", { maximumFractionDigits: 1 })} lb·in`}</span>
+              <span>{`MTOW: ${aircraft.chart.envelope[aircraft.chart.envelope.length - 2].weight.toLocaleString("en-US", { maximumFractionDigits: 1 })} lbs`}</span>
             </div>
           </div>
         </div>
@@ -132,7 +132,7 @@ export default function AircraftComponent({ aircraft }: Props) {
               chart={aircraft.chart}
               cg={cg}
               weight={totalWeight}
-            />{" "}
+            />
           </div>
         ) : (
           <span>Maximum takeoff weight is too high</span>
