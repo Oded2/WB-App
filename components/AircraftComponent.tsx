@@ -68,7 +68,7 @@ export default function AircraftComponent({ aircraft }: Props) {
           </span>
         </div>
       )}
-      <div className="mt-4 flex justify-center gap-8">
+      <div className="mt-4 flex flex-wrap justify-center gap-8">
         <div className="flex flex-col gap-4">
           <h2 className="text-center text-lg font-medium">Aircraft Details</h2>
           <div className="flex h-full flex-col gap-4 rounded-lg bg-slate-200 px-3 py-5">
@@ -126,7 +126,7 @@ export default function AircraftComponent({ aircraft }: Props) {
         {totalWeight <
         aircraft.chart.envelope[aircraft.chart.envelope.length - 2].weight *
           5 ? (
-          <div className="flex w-full max-w-lg min-w-md flex-col gap-4">
+          <div className="flex w-full max-w-lg flex-col gap-4 sm:min-w-md">
             <h2 className="text-center text-lg font-medium">Loading Graph</h2>
             <WeightBalanceGraph
               chart={aircraft.chart}

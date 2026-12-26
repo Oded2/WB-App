@@ -24,7 +24,7 @@ export default function Home() {
 
   return (
     <div className="mx-auto flex flex-col gap-4 *:transition-all">
-      <div className="mx-auto max-w-md">
+      <div className="mx-auto max-w-screen sm:max-w-md">
         {/* eslint-disable @next/next/no-img-element */}
         <img
           src="/images/logo.svg"
@@ -32,7 +32,7 @@ export default function Home() {
         />
       </div>
       <h2 className="text-center text-5xl">Hello, Pilot.</h2>
-      <div className="flex overflow-hidden rounded-lg ring-rose-300 has-[button:active]:scale-98 has-[input:focus]:ring-4">
+      <div className="flex flex-wrap overflow-hidden rounded-lg ring-rose-300 has-[button:active]:scale-98 has-[input:focus]:ring-4 sm:flex-nowrap">
         <input
           type="text"
           spellCheck="false"
@@ -45,13 +45,13 @@ export default function Home() {
           }}
           value={reg}
           placeholder="Enter aircraft registration"
-          className="w-full min-w-md bg-slate-200 px-3 py-5 text-center text-3xl text-slate-700 shadow outline-none"
+          className="w-full bg-slate-200 px-3 py-5 text-center text-xl text-slate-700 shadow outline-none sm:min-w-md sm:text-3xl"
         />
 
         <button
           onClick={confirm}
           disabled={reg.length == 0 || inProgress}
-          className="cursor-pointer bg-rose-600 p-3 text-3xl text-slate-50 transition-colors hover:bg-rose-700 disabled:bg-rose-400"
+          className="w-full cursor-pointer bg-rose-600 p-3 text-3xl text-slate-50 transition-colors hover:bg-rose-700 disabled:bg-rose-400 sm:w-auto"
         >
           Go
         </button>
