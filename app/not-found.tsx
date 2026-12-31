@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <div className="flex flex-1 bg-rose-500 p-5 sm:p-10">
       <div className="mx-auto my-auto flex flex-col gap-4">
-        <div className="mx-auto w-xs rounded-2xl bg-slate-50 p-2 shadow-lg sm:w-md">
+        <div className="mx-auto w-xs rounded-2xl p-2 sm:w-lg">
           {/* eslint-disable @next/next/no-img-element */}
           <img
             src="/images/not-found.svg"
@@ -12,10 +12,10 @@ export default function NotFound() {
             loading="lazy"
           />
         </div>
-        <h1 className="text-center text-6xl font-bold text-slate-50">
+        <h1 className="text-center text-2xl font-bold text-slate-50 sm:text-6xl">
           This page doesn&apos;t exist.
         </h1>
-        <span className="text-center text-slate-50">
+        <span className="text-slate-50">
           If you were looking for a specific aircraft, feel free to{" "}
           <a href={`mailto:${email}`} className="underline">
             email me
