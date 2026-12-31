@@ -25,7 +25,7 @@ export default function Home() {
 
   return (
     <div className="mx-auto flex flex-col gap-4 *:transition-all">
-      <div className="mx-auto w-md max-w-screen sm:max-w-sm">
+      <div className="mx-auto w-xs sm:w-sm">
         {/* eslint-disable @next/next/no-img-element */}
         <img
           src="/images/aircraft.svg"

@@ -2,8 +2,8 @@ export default function NotFound() {
   const email = process.env.NEXT_PUBLIC_SUPPORT_EMAIL;
 
   return (
-    <div className="mx-auto my-auto flex flex-col gap-4 rounded-2xl bg-red-500 p-10">
-      <div className="mx-auto w-md max-w-screen rounded-2xl bg-slate-50 p-2">
+    <div className="mx-auto my-auto flex h-full flex-col gap-4 rounded-2xl bg-red-500 p-5 sm:p-10">
+      <div className="mx-auto w-xs rounded-2xl bg-slate-50 p-2 sm:w-md">
         {/* eslint-disable @next/next/no-img-element */}
         <img
           src="/images/not-found.svg"
