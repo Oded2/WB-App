@@ -5,6 +5,7 @@ import { WeightBalanceGraph } from "./WeightBalanceChart";
 import { useState } from "react";
 import { isValidNumber } from "@/lib/utils";
 import Image from "next/image";
+import VerifiedBadge from "./mini/VerifiedBadge";
 
 type Props = {
   aircraft: Aircraft;
@@ -29,17 +30,9 @@ export default function AircraftComponent({ aircraft }: Props) {
   return (
     <>
       <div className="mx-auto flex flex-col">
-        <div className="flex justify-between gap-2">
+        <div className="flex items-center justify-between gap-2">
           <h4 className="text-xl italic">{aircraft.type}</h4>
-          {aircraft.verified ? (
-            <span className="mt-auto text-xs text-emerald-400 italic">
-              Verified
-            </span>
-          ) : (
-            <span className="mt-auto text-xs text-amber-500 italic">
-              Unverified
-            </span>
-          )}
+          {aircraft.verified && <VerifiedBadge />}
         </div>
         <h1 className="text-8xl font-bold">
           {aircraft.registration.toUpperCase()}
