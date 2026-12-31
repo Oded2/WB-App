@@ -47,7 +47,7 @@ export default function AircraftComponent({ aircraft }: Props) {
       </div>
       {aircraft.image && (
         <div
-          className="relative mx-auto w-150 max-w-screen overflow-hidden rounded-xl"
+          className="relative mx-auto w-90 overflow-hidden rounded-xl sm:w-xl"
           style={{ aspectRatio: "16/9" }}
         >
           <Image
