@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EasyWB
 
-## Getting Started
+A web app that helps pilots with aircraft weight and balance calculations, as an alternative to messy spreadsheets or pencil and paper.
 
-First, run the development server:
+[![Netlify Status](https://api.netlify.com/api/v1/badges/32b5a32b-23af-4d3a-b487-91e9c03fcc94/deploy-status)](https://app.netlify.com/projects/easywb/deploys)
+
+> **Disclaimer:** EasyWB is an aid only. Always check results against your aircraft’s POH/AFM and current weight and balance records. The pilot in command is responsible for the final calculation.
+
+## Features
+
+- Enter the weight at each station and see its arm and moment
+- Enter fuel in US gallons (converted at 6 lb per gallon), with a warning above maximum fuel
+- View the loading on a weight and balance graph
+- Aircraft are marked **Verified** or **Unverified**. Verified means extra steps were taken to make its weight and balance data as correct as possible
+
+## Tech stack
+
+Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Supabase.
+
+## Running locally
+
+You need Node.js 20.9 or newer and your own Supabase project.
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
+npm install
+```
+
+### 1. Set up the database
+
+Run this in the Supabase SQL editor:
+
+```sql
+create table public.aircrafts (
+  id bigint generated always as identity primary key,
+  registration text not null unique,
+  type text not null,
+  empty_weight numeric not null,  -- lb
+  empty_arm numeric not null,     -- in
+  max_fuel numeric not null,      -- lb, not gallons
+  arms jsonb not null,
+  chart jsonb not null,
+  verified boolean not null default false,
+  image jsonb
+);
+
+alter table public.aircrafts enable row level security;
+
+create policy "Public read access"
+  on public.aircrafts for select
+  to anon
+  using (true);
+```
+
+### 2. Add aircraft data
+
+| Column         | Format                                                                                |
+| -------------- | ------------------------------------------------------------------------------------- |
+| `registration` | All lowercase                                                                         |
+| `arms`         | Object of station label to arm in inches, e.g. `{"Front passengers": 37, "Fuel": 48}` |
+| `chart`        | A single `{ "name": ..., "envelope": [...] }` object (see `lib/types.ts`)             |
+| `image`        | `{ "url": ..., "credit": ... }` or `null`                                             |
+
+- Any station whose label contains “fuel” is entered in gallons.
+- The app reads MTOW from the **second-to-last** point of `chart.envelope`, so order the points accordingly.
+- Remote image hosts must be allowed in `next.config.ts`.
+
+### 3. Set environment variables
+
+Create `.env.local`:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=your-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+NEXT_PUBLIC_SUPPORT_EMAIL=your-email
+```
+
+### 4. Start the app
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Roadmap
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Hebrew version (possible)
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE)
