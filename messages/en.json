@@ -1,0 +1,49 @@
+{
+  "Home": {
+    "logoAlt": "Weight and balance logo: a rose-colored aircraft seen from above, with a center of gravity symbol at its center",
+    "greeting": "Hello, <highlight>Pilot.</highlight>",
+    "registrationPlaceholder": "Enter aircraft registration",
+    "registrationLabel": "Aircraft registration",
+    "invalidRegistration": "Invalid registration",
+    "go": "Go"
+  },
+  "Common": {
+    "appName": "Weight & Balance"
+  },
+  "Navbar": {
+    "home": "Home"
+  },
+  "Notice": {
+    "title": "IMPORTANT NOTICE!",
+    "body": "This website is an unofficial weight and balance planning tool. It is not approved or certified by any aviation authority or aircraft manufacturer, and it is not an official weight and balance.\n\nAircraft data, limits and results may be incomplete, outdated or wrong. Before every flight, verify all data and calculations against the aircraft's approved POH/AFM, its current weight and balance report, and any operator or flight school procedures.\n\n\"Verified\" aircraft have had additional checks by the developer. This is not an official approval and does not guarantee that the data is accurate or current. Unverified aircraft have not had these additional checks.\n\nA \"within limits\" result does not mean the aircraft is safe or legal to fly. The pilot in command is solely responsible for ensuring the aircraft is properly loaded and safe for flight.\n\nThis website is provided \"as is\", without warranty of accuracy or availability. To the maximum extent permitted by law, the developer is not liable for any loss or damage arising from its use."
+  },
+  "Aircraft": {
+    "details": "Aircraft Details",
+    "fuelLabel": "{item} (gallons)",
+    "arm": "Arm: {value} in",
+    "moment": "Moment: {value} lb·in",
+    "fuelExceeded": "Fuel exceeds maximum amount ({gallons, plural, one {# gallon} other {# gallons}})",
+    "emptyWeight": "Empty weight: {value} lbs",
+    "emptyMoment": "Empty moment: {value} lb·in",
+    "mtow": "MTOW: {value} lbs",
+    "loadingGraph": "Loading Graph",
+    "weightTooHigh": "Maximum takeoff weight is too high"
+  },
+  "NotFound": {
+    "imageAlt": "404 error: a weight and balance chart with the center of gravity marker outside the envelope, showing that this page is out of limits.",
+    "title": "This page doesn't exist.",
+    "message": "If you were looking for a specific aircraft, feel free to <email>email me</email> and request an aircraft to be added."
+  },
+  "WeightBalanceGraph": {
+    "chartLabel": "Weight and balance envelope graph",
+    "cgAxis": "CG (in)",
+    "weightAxis": "Weight (lbs)",
+    "withinLimits": "{weight}lbs @ {cg}in: within limits",
+    "outOfLimits": "{weight}lbs @ {cg}in: out of limits"
+  },
+  "VerifiedBadge": {
+    "label": "Verified",
+    "title": "What does this mean?",
+    "description": "This aircraft has been further examined to ensure that the information shown is as correct and up-to-date as possible. This does <strong>not</strong> mean that the information is promised to be correct. As mentioned in the home page disclaimer, the responsibility falls solely on the pilot in command."
+  }
+}

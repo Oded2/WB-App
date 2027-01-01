@@ -1,4 +1,5 @@
 import { WeightBalanceChart } from "@/lib/types";
+import { useTranslations } from "next-intl";
 
 type Props = {
   chart: WeightBalanceChart;
@@ -35,6 +36,7 @@ const isWithinEnvelope = (
 };
 
 export function WeightBalanceGraph({ chart, cg, weight }: Props) {
+  const t = useTranslations("WeightBalanceGraph");
   const xs = chart.envelope.map((p) => p.cg);
   const ys = chart.envelope.map((p) => p.weight);
 
@@ -56,7 +58,7 @@ export function WeightBalanceGraph({ chart, cg, weight }: Props) {
 
   return (
     <div className="h-full rounded-lg bg-slate-200 px-4 pb-8">
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full">
+      <svg direction="ltr" viewBox={`0 0 ${W} ${H}`} className="h-auto w-full">
         {/* Grid + X ticks */}
         {range(xMin, xMax, 2).map((v) => (
           <g key={`x${v}`}>
@@ -106,14 +108,14 @@ export function WeightBalanceGraph({ chart, cg, weight }: Props) {
           textAnchor="middle"
           className="fill-slate-400 text-[10px]"
         >
-          CG (in)
+          {t("cgAxis")}
         </text>
         <text
           transform={`translate(12 ${(PAD.top + H - PAD.bottom) / 2}) rotate(-90)`}
           textAnchor="middle"
           className="fill-slate-400 text-[10px]"
         >
-          Weight (lbs)
+          {t("weightAxis")}
         </text>
 
         {/* Envelope */}
@@ -133,12 +135,13 @@ export function WeightBalanceGraph({ chart, cg, weight }: Props) {
           strokeWidth={1.5}
         />
       </svg>
-
       <p
         className={`mt-2 text-sm ${inside ? "text-emerald-400" : "text-red-400"}`}
       >
-        {weight.toLocaleString("en-US", { maximumFractionDigits: 0 })}lbs @{" "}
-        {cg.toFixed(1)}in: {inside ? "within limits" : "out of limits"}
+        {t(inside ? "withinLimits" : "outOfLimits", {
+          weight: weight.toLocaleString("en-US", { maximumFractionDigits: 0 }),
+          cg: cg.toFixed(1),
+        })}
       </p>
     </div>
   );

@@ -11,11 +11,12 @@ A web app that helps pilots with aircraft weight and balance calculations, as an
 - Enter the weight at each station and see its arm and moment
 - Enter fuel in US gallons (converted at 6 lb per gallon), with a warning above maximum fuel
 - View the loading on a weight and balance graph
-- Aircraft are marked **Verified** or **Unverified**. Verified means extra steps were taken to make its weight and balance data as correct as possible
+- Aircraft may be marked **Verified**. Verified means extra steps were taken to make its weight and balance data as correct as possible
+- English and Hebrew interface with right-to-left layout, switchable from the navbar and remembered between visits
 
 ## Tech stack
 
-Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Supabase.
+Next.js 16, React 19, TypeScript, Tailwind CSS 4, next-intl and Supabase.
 
 ## Running locally
 
@@ -84,9 +85,11 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Roadmap
+## Translations
 
-- Hebrew version (possible)
+UI text lives in `messages/en.json` and `messages/he.json`. Keep the keys identical in both files.
+
+The selected language is stored in a `locale` cookie (no locale in the URL), and defaults to English.
 
 ## License
 
