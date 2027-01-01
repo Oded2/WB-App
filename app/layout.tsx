@@ -4,6 +4,7 @@ import { Poppins, Heebo } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
+import Footer from "@/components/Footer";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -40,6 +41,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <div className="flex flex-1 flex-col text-slate-950 *:px-2 *:py-5">
               {children}
             </div>
+            <Footer />
           </div>
         </NextIntlClientProvider>
       </body>

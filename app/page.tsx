@@ -22,7 +22,10 @@ export default function Home() {
   };
 
   useEffect(() => {
-    return () => setInProgress(false);
+    return () => {
+      setInProgress(false);
+      setReg("");
+    };
   }, []);
 
   return (

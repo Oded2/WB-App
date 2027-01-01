@@ -45,5 +45,123 @@
     "label": "Verified",
     "title": "What does this mean?",
     "description": "This aircraft has been further examined to ensure that the information shown is as correct and up-to-date as possible. This does <strong>not</strong> mean that the information is promised to be correct. As mentioned in the home page disclaimer, the responsibility falls solely on the pilot in command."
+  },
+  "TermsOfService": {
+    "title": "Terms of Service",
+    "lastUpdated": "Last updated: January 1, 2027",
+    "intro": "EasyWB is a free weight and balance website operated by Oded Benamotz (\"we\", \"us\"). By using the website you agree to these terms. If you do not agree, please do not use it.",
+    "sections": {
+      "service": {
+        "title": "The service",
+        "body": "EasyWB performs weight and balance calculations for specific aircraft. It is free and requires no account. It is intended for pilots and student pilots, although anyone may use it."
+      },
+      "notOfficial": {
+        "title": "Planning aid only",
+        "body": "EasyWB is a supplementary planning aid. It is not certified or approved by any aviation authority and does not replace the aircraft's Pilot's Operating Handbook (POH) or Aircraft Flight Manual, its current weight and balance records, or any operator or flight school procedure. Do not rely on EasyWB as your only source for any flight decision."
+      },
+      "responsibility": {
+        "title": "Pilot responsibility",
+        "body": "The pilot in command is solely responsible for the safety of the flight. Before every flight you must independently check the aircraft data, your inputs, the units and the results against the official, current documents of the specific aircraft, and confirm that weight and center of gravity are within limits for all phases of flight. If EasyWB differs from an official document, the official document prevails."
+      },
+      "aircraftData": {
+        "title": "Aircraft data",
+        "body": "Aircraft data is based on the aircraft's POH. It may be entered from a spreadsheet or another outside source. It may contain errors or be out of date, for example after a modification, equipment change or reweighing."
+      },
+      "verified": {
+        "title": "Verified aircraft",
+        "body": "\"Verified\" means an additional check was made: the data was compared with the POH by us, or the aircraft operator was asked to confirm the details. It is not a certification or a guarantee that the data is accurate or current, and it does not reduce your duty to check it. Data of aircraft not marked as verified should be treated with extra caution."
+      },
+      "requests": {
+        "title": "Aircraft requests and corrections",
+        "body": "You can request an aircraft or report an error at zxtmsf2t@anonaddy.com. Send only material you are allowed to share. We may decide whether to add, change or remove any aircraft. Please report errors as soon as you notice them."
+      },
+      "acceptableUse": {
+        "title": "Acceptable use",
+        "body": "Do not misuse the website: do not try to break into it or its database, disrupt it, overload it with automated requests, or use it for any unlawful purpose."
+      },
+      "intellectualProperty": {
+        "title": "Intellectual property",
+        "body": "The website's design, code and original content belong to us or their respective owners. Aircraft photos belong to their owners and are credited where applicable. Aircraft names, trademarks and manuals belong to their owners, and EasyWB is not affiliated with or endorsed by any aircraft manufacturer. If you believe content infringes your rights, contact zxtmsf2t@anonaddy.com."
+      },
+      "availability": {
+        "title": "Availability and changes",
+        "body": "We may change, suspend or stop the website, or remove any data, at any time and without notice. We do not promise that it will be available, uninterrupted or error free."
+      },
+      "liability": {
+        "title": "No warranty and limitation of liability",
+        "body": "The website and all data and results are provided \"as is\" and \"as available\", without warranties of any kind. To the maximum extent permitted by law, we are not liable for any direct, indirect, incidental or consequential loss or damage, including bodily injury, death, damage to an aircraft or property, or loss of license, arising from the use of or reliance on the website. Nothing in these terms excludes liability that cannot be excluded by law."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "body": "The Privacy Policy explains how information is handled when you use the website."
+      },
+      "changes": {
+        "title": "Changes to these terms",
+        "body": "We may update these terms. The date above shows the latest version. Continuing to use the website after an update means you accept the updated terms."
+      },
+      "law": {
+        "title": "Governing law and language",
+        "body": "These terms are governed by the laws of the State of Israel, and the competent courts in Israel have exclusive jurisdiction. If the Hebrew and English versions conflict, the Hebrew version prevails."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Oded Benamotz, zxtmsf2t@anonaddy.com"
+      }
+    }
+  },
+  "PrivacyPolicy": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: January 1, 2027",
+    "intro": "This policy explains what information is handled when you use EasyWB. The party responsible for this information (the database controller) is Oded Benamotz.",
+    "sections": {
+      "summary": {
+        "title": "In short",
+        "body": "There are no accounts, analytics or ads. We do not save the values you enter into the calculator, and we do not sell information."
+      },
+      "collected": {
+        "title": "Information handled",
+        "body": "Calculator inputs: we do not save them on our servers.\n\nTechnical data: when your browser loads the website or requests aircraft data, our service providers receive standard technical information such as your IP address, browser and device type, requested address and time, and may keep it in server logs.\n\nEmails: if you contact us, we receive your email address and whatever you include in the message."
+      },
+      "cookies": {
+        "title": "Cookies",
+        "body": "The website uses a cookie named \"locale\" to remember your language choice. It is not used for tracking or advertising. You can delete or block it in your browser, and the website may then show the default language."
+      },
+      "purposes": {
+        "title": "Why it is used",
+        "body": "To display the website and aircraft data, remember your language, keep the website working and secure, and answer your requests."
+      },
+      "voluntary": {
+        "title": "Is providing it required?",
+        "body": "You have no legal duty to provide any information. Providing it depends on your choice and consent. Technical data is needed to deliver the website, so if you do not want it sent, do not use the website. If you do not email us, we cannot handle your request."
+      },
+      "sharing": {
+        "title": "Who receives it",
+        "body": "Netlify (website hosting) and Supabase (database and photo storage), to run the website, and our email service providers, to deliver your messages to us. We may also disclose information if the law or a court requires it, or to protect the website against abuse. These providers may process information outside Israel, under their own privacy policies."
+      },
+      "retention": {
+        "title": "Retention",
+        "body": "Emails are kept as long as needed to handle your request and keep a record of the data source, and are then deleted. Server logs are kept according to each provider's policy."
+      },
+      "security": {
+        "title": "Security",
+        "body": "We take reasonable measures to protect information, but no online service is completely secure."
+      },
+      "rights": {
+        "title": "Your rights",
+        "body": "Under the Israeli Privacy Protection Law, 5741-1981, you may ask to see information about you that is held in our database, and to have it corrected or deleted where the law provides. Send requests to zxtmsf2t@anonaddy.com."
+      },
+      "changes": {
+        "title": "Changes to this policy",
+        "body": "We may update this policy. The date above shows the latest version."
+      },
+      "language": {
+        "title": "Language",
+        "body": "If the Hebrew and English versions conflict, the Hebrew version prevails."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Oded Benamotz, zxtmsf2t@anonaddy.com"
+      }
+    }
   }
 }
