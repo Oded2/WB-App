@@ -1,24 +1,33 @@
+export type Localized = {
+  en: string;
+  he: string;
+};
+
 type EnvelopePoint = {
   cg: number;
   weight: number;
 };
 
-type Arms = Record<string, number>;
+export type Arm = {
+  id: string;
+  name: Localized;
+  arm: number;
+};
 
 export type WeightBalanceChart = {
-  name: string;
+  name: Localized;
   envelope: EnvelopePoint[];
 };
 
 export type Aircraft = {
   id: number;
   registration: string;
-  type: string;
+  type: Localized;
   emptyWeight: number;
   emptyArm: number;
   maxFuel: number;
-  arms: Arms;
+  arms: Arm[];
   chart: WeightBalanceChart;
-  image: { url: string; credit: string } | null;
+  image: { url: string; credit: Localized } | null;
   verified: boolean;
 };

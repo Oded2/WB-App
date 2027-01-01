@@ -1,12 +1,12 @@
 "use client";
 
-import { Aircraft } from "@/lib/types";
+import { Aircraft, Localized } from "@/lib/types";
 import { WeightBalanceGraph } from "./WeightBalanceChart";
 import { useState } from "react";
 import { isValidNumber } from "@/lib/utils";
 import Image from "next/image";
 import VerifiedBadge from "./mini/VerifiedBadge";
-import { useTranslations, useFormatter } from "next-intl";
+import { useTranslations, useFormatter, useLocale } from "next-intl";
 
 type Props = {
   aircraft: Aircraft;
@@ -15,34 +15,36 @@ type Props = {
 export default function AircraftComponent({ aircraft }: Props) {
   const t = useTranslations("Aircraft");
   const format = useFormatter();
+  const locale = useLocale() as keyof Localized;
   const oneDecimal = (n: number) =>
     format.number(n, { maximumFractionDigits: 1 });
   const mtow =
     aircraft.chart.envelope[aircraft.chart.envelope.length - 2].weight;
 
-  const armsSorted = Object.entries(aircraft.arms).sort((a, b) => a[1] - b[1]);
-  const [weights, setWeights] = useState<number[]>(
-    Array(armsSorted.length).fill(0),
-  );
+  const armsSorted = [...aircraft.arms].sort((a, b) => a.arm - b.arm);
+  const [weights, setWeights] = useState<Record<string, number>>({});
 
-  const updateWeight = (index: number, newWeight: number) => {
-    setWeights((prev) => prev.map((w, i) => (i === index ? newWeight : w)));
+  const updateWeight = (id: string, newWeight: number) => {
+    setWeights((prev) => ({ ...prev, [id]: newWeight }));
   };
 
-  const totalWeight =
-    aircraft.emptyWeight + weights.reduce((sum, w) => sum + w, 0);
-  const totalMoment =
-    aircraft.emptyWeight * aircraft.emptyArm +
-    weights.reduce((sum, w, i) => sum + w * armsSorted[i][1], 0);
+  const totalWeight = armsSorted.reduce(
+    (sum, { id }) => sum + (weights[id] ?? 0),
+    aircraft.emptyWeight,
+  );
+  const totalMoment = armsSorted.reduce(
+    (sum, { id, arm }) => sum + (weights[id] ?? 0) * arm,
+    aircraft.emptyWeight * aircraft.emptyArm,
+  );
   const cg = totalWeight > 0 ? totalMoment / totalWeight : 0;
   return (
     <>
       <div className="mx-auto flex flex-col">
         <div className="flex items-center justify-between gap-2">
           <h4 className="text-xl italic">
-            <bdi dir="ltr">{aircraft.type}</bdi>
+            <bdi dir="ltr">{aircraft.type[locale]}</bdi>
           </h4>
-          {!aircraft.verified && <VerifiedBadge />}
+          {aircraft.verified && <VerifiedBadge />}
         </div>
         <h1 className="text-8xl font-bold">
           <bdi dir="ltr">{aircraft.registration.toUpperCase()}</bdi>
@@ -55,14 +57,15 @@ export default function AircraftComponent({ aircraft }: Props) {
         >
           <Image
             src={aircraft.image.url}
-            alt={`${aircraft.type} ${aircraft.registration}`}
+            alt={`${aircraft.type[locale]} ${aircraft.registration}`}
             sizes={"1000px"}
             fill
             style={{ objectFit: "cover" }}
             loading="eager"
           />
-          <span dir="ltr" className="absolute right-2 bottom-2 text-slate-50">
-            &copy; {aircraft.image.credit}
+          <span className="absolute inset-s-2 bottom-2 text-slate-50">
+            &copy; <span></span>
+            {aircraft.image.credit[locale]}
           </span>
         </div>
       )}
@@ -71,19 +74,22 @@ export default function AircraftComponent({ aircraft }: Props) {
           <h2 className="text-center text-lg font-medium">{t("details")}</h2>
           <div className="flex h-full flex-col gap-4 rounded-lg bg-slate-200 px-3 py-5">
             <div className="grid gap-3 xl:grid-cols-3">
-              {armsSorted.map(([itemName, arm], index) => {
-                const isFuel = itemName.toLowerCase().includes("fuel");
+              {armsSorted.map(({ id, name, arm }) => {
+                const isFuel = id === "fuel";
+                const weight = weights[id] ?? 0;
                 return (
-                  <div key={index} className="flex flex-col gap-2 text-nowrap">
+                  <div key={id} className="flex flex-col gap-2 text-nowrap">
                     <div className="overflow-auto">
-                      <label htmlFor={index.toString()}>
-                        {isFuel ? t("fuelLabel", { item: itemName }) : itemName}
+                      <label htmlFor={id}>
+                        {isFuel
+                          ? t("fuelLabel", { item: name[locale] })
+                          : name[locale]}
                       </label>
                     </div>
                     <input
                       type="number"
                       dir="ltr"
-                      id={index.toString()}
+                      id={id}
                       placeholder={`0 ${isFuel ? "gal" : "lbs"}`}
                       onInput={(e) => {
                         const {
@@ -91,22 +97,20 @@ export default function AircraftComponent({ aircraft }: Props) {
                         } = e;
                         if (isValidNumber(value))
                           updateWeight(
-                            index,
+                            id,
                             isFuel ? Number(value) * 6 : Number(value),
                           );
-                        else if (value.length == 0) updateWeight(index, 0);
+                        else if (value.length == 0) updateWeight(id, 0);
                       }}
                       className="rounded-lg bg-slate-300 p-2 ring-rose-300 transition-all outline-none focus:ring-2 rtl:text-right"
                     />
                     <div className="flex flex-col gap-0.5 *:text-xs *:text-slate-500">
                       <span>{t("arm", { value: format.number(arm) })}</span>
                       <span>
-                        {t("moment", {
-                          value: format.number(weights[index] * arm),
-                        })}
+                        {t("moment", { value: format.number(weight * arm) })}
                       </span>
                     </div>
-                    {isFuel && weights[index] > aircraft.maxFuel && (
+                    {isFuel && weight > aircraft.maxFuel && (
                       <span className="text-xs text-red-400">
                         {t("fuelExceeded", { gallons: aircraft.maxFuel / 6 })}
                       </span>
