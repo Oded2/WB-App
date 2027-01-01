@@ -41,7 +41,7 @@ export default function Home() {
           ),
         })}
       </h2>
-      <div className="flex flex-wrap overflow-hidden rounded-lg ring-rose-300 has-[button:active]:scale-98 has-[input:focus]:ring-4 sm:flex-nowrap">
+      <div className="flex flex-wrap overflow-hidden rounded-lg ring-2 ring-rose-400 has-[button:active]:scale-98 has-[input:focus]:ring-4 has-[input:focus]:ring-rose-400 sm:flex-nowrap">
         <input
           type="text"
           spellCheck="false"
@@ -56,7 +56,7 @@ export default function Home() {
           }}
           value={reg}
           placeholder={t("registrationPlaceholder")}
-          className="w-full bg-slate-200 px-3 py-5 text-center text-xl text-slate-700 shadow outline-none sm:min-w-md sm:text-3xl"
+          className="px-3 py-4 text-center text-xl text-slate-700 shadow outline-none sm:min-w-md sm:text-3xl"
         />
 
         <button
