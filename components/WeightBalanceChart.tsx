@@ -57,7 +57,7 @@ export function WeightBalanceGraph({ chart, cg, weight }: Props) {
   const inside = isWithinEnvelope(cg, weight, chart);
 
   return (
-    <div className="h-full rounded-lg bg-slate-200 px-4 pb-8">
+    <div className="rounded-lg pb-8">
       <svg direction="ltr" viewBox={`0 0 ${W} ${H}`} className="h-auto w-full">
         {/* Grid + X ticks */}
         {range(xMin, xMax, 2).map((v) => (

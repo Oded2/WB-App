@@ -163,5 +163,16 @@
         "body": "Oded Benamotz, zxtmsf2t@anonaddy.com"
       }
     }
+  },
+  "Footer": {
+    "quickLinks": "Quick Links",
+    "name": "Oded Benamotz",
+    "home": "Home",
+    "repository": "GitHub Repository",
+    "contact": "Contact",
+    "legal": "Legal",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "disclaimer": "For planning only. The pilot in command must verify all figures against the aircraft's official documents."
   }
 }

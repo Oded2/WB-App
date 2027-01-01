@@ -70,15 +70,26 @@ export default function AircraftComponent({ aircraft }: Props) {
       <div className="mx-auto mt-4 flex w-full max-w-7xl flex-col items-center gap-8 md:flex-row md:items-stretch md:justify-center">
         <div className="flex flex-1 flex-col gap-4">
           <h2 className="text-center text-lg font-medium">{t("details")}</h2>
-          <div className="flex h-full flex-col gap-4 rounded-lg bg-slate-200 px-3 py-5">
+          <div className="flex flex-col gap-2 rounded-lg px-3 py-5">
+            <div className="flex justify-between gap-2 border-b border-slate-300 pb-2 *:text-xs *:text-slate-500">
+              <span>
+                {t("emptyWeight", { value: oneDecimal(aircraft.emptyWeight) })}
+              </span>
+              <span>
+                {t("emptyMoment", {
+                  value: oneDecimal(aircraft.emptyWeight * aircraft.emptyArm),
+                })}
+              </span>
+              <span>{t("mtow", { value: oneDecimal(mtow) })}</span>
+            </div>
             <div className="grid gap-3 xl:grid-cols-3">
               {armsSorted.map(({ id, name, arm }) => {
                 const isFuel = id === "fuel";
                 const weight = weights[id] ?? 0;
                 return (
-                  <div key={id} className="flex flex-col gap-2 text-nowrap">
-                    <div className="overflow-auto">
-                      <label htmlFor={id}>
+                  <div key={id} className="flex flex-col text-nowrap">
+                    <div className="mb-0.5 overflow-auto">
+                      <label htmlFor={id} className="text-sm text-slate-700">
                         {isFuel
                           ? t("fuelLabel", { item: name[locale] })
                           : name[locale]}
@@ -100,9 +111,9 @@ export default function AircraftComponent({ aircraft }: Props) {
                           );
                         else if (value.length == 0) updateWeight(id, 0);
                       }}
-                      className="rounded-lg bg-slate-300 p-2 ring-rose-300 transition-all outline-none focus:ring-2 rtl:text-right"
+                      className="rounded bg-slate-100 p-2 ring ring-slate-300 transition-all outline-none focus:ring-2 focus:ring-rose-400 rtl:text-right"
                     />
-                    <div className="flex flex-col gap-0.5 *:text-xs *:text-slate-500">
+                    <div className="mt-2 flex flex-col gap-0.5 *:text-xs *:text-slate-500">
                       <span>{t("arm", { value: format.number(arm) })}</span>
                       <span>
                         {t("moment", { value: format.number(weight * arm) })}
@@ -117,17 +128,6 @@ export default function AircraftComponent({ aircraft }: Props) {
                 );
               })}
             </div>
-            <div className="mt-auto flex justify-between gap-2 *:text-xs *:text-slate-500">
-              <span>
-                {t("emptyWeight", { value: oneDecimal(aircraft.emptyWeight) })}
-              </span>
-              <span>
-                {t("emptyMoment", {
-                  value: oneDecimal(aircraft.emptyWeight * aircraft.emptyArm),
-                })}
-              </span>
-              <span>{t("mtow", { value: oneDecimal(mtow) })}</span>
-            </div>
           </div>
         </div>
         {/* Ensures that the weight and balance graph doesn't render if the weight exceeds the maximum weight by over a reasonable amount
@@ -135,7 +135,7 @@ export default function AircraftComponent({ aircraft }: Props) {
         {totalWeight < mtow * 5 ? (
           <div className="flex w-full max-w-lg flex-col gap-4 sm:min-w-md">
             <h2 className="text-center text-lg font-medium">
-              {t("loadingGraph")}
+              {aircraft.chart.name[locale]}
             </h2>
             <div>
               <WeightBalanceGraph
