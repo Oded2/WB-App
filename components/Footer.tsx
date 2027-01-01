@@ -7,7 +7,7 @@ export default function Footer() {
 
   return (
     <div className="flex flex-col gap-4 bg-slate-900 px-2 py-4 *:mx-auto *:w-full *:max-w-7xl">
-      <div className="flex justify-around *:flex *:flex-col *:gap-0.5 *:text-center **:text-xs *:[&>a]:text-slate-300 *:[&>a]:underline *:[&>a]:transition-colors *:[&>a]:hover:text-slate-400 *:[&>a]:active:text-slate-500 *:[&>h4]:text-slate-500">
+      <div className="flex flex-col justify-around gap-4 *:flex *:flex-col *:gap-0.5 *:text-center **:text-xs sm:flex-row *:[&>a]:text-slate-300 *:[&>a]:underline *:[&>a]:transition-colors *:[&>a]:hover:text-slate-400 *:[&>a]:active:text-slate-500 *:[&>h4]:text-slate-500">
         <div>
           <h4>{t("quickLinks")}</h4>
           <Link href="/">{t("home")}</Link>
