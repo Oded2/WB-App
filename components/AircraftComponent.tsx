@@ -41,9 +41,7 @@ export default function AircraftComponent({ aircraft }: Props) {
     <>
       <div className="mx-auto flex flex-col">
         <div className="flex items-center justify-between gap-2">
-          <h4 className="text-xl italic">
-            <bdi dir="ltr">{aircraft.type[locale]}</bdi>
-          </h4>
+          <h4 className="text-xl italic">{aircraft.type[locale]}</h4>
           {aircraft.verified && <VerifiedBadge />}
         </div>
         <h1 className="text-8xl font-bold">
